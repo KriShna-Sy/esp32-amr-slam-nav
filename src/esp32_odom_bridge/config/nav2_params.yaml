@@ -27,7 +27,8 @@ bt_navigator:
       plugin: "nav2_bt_navigator::NavigateThroughPosesNavigator"
     # Custom BT: replans 1 Hz, recoveries = clear costmaps + wait (NO spin / NO backup,
     # the robot is 0.66 m wide and has no rear sensing).
-    default_nav_to_pose_bt_xml: "/home/krishna/mapping_ws/src/esp32_odom_bridge/config/navigate_landmarks_bt.xml"
+    # nav2.launch.py rewrites this to the installed share/esp32_odom_bridge/config/ copy at launch.
+    default_nav_to_pose_bt_xml: "navigate_landmarks_bt.xml"
     error_code_names:
       - compute_path_error_code
       - follow_path_error_code

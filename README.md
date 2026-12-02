@@ -70,9 +70,26 @@ The engineering log covers calibration, the "radial warp" and "7 cars" ghosting
 fixes, and loop-closure tuning. It is in [`docs/ENGINEERING_LOG.md`](docs/ENGINEERING_LOG.md).
 
 ### Setup notes
-- The OAK-D driver runs from a separate Python venv (`ros_oak_env`) through `oak_ros_bridge.py`, which is not in this repo. Paths to it are set in `launch/mapping.launch.py` and `launch/localization.launch.py`, so edit those for your machine.
-- `config/nav2_params.yaml` points `default_nav_to_pose_bt_xml` at an absolute path. Change it to your workspace.
+- The OAK-D driver runs through `oak_ros_bridge.py`, which is not in this repo. See [OAK-D bridge configuration](#oak-d-bridge-configuration) below.
+- `nav2.launch.py` points `default_nav_to_pose_bt_xml` at the installed `config/navigate_landmarks_bt.xml`, so no path editing is needed.
+- `scripts/start_robot.sh` sources `${MAPPING_WS:-~/mapping_ws}/install/setup.bash`. Set `MAPPING_WS` if your workspace lives elsewhere.
 - Maps (`*.db`, point clouds) are not committed because they're hundreds of MB. Example landmark and keepout files are in `examples/`.
+
+### OAK-D bridge configuration
+`mapping.launch.py` and `localization.launch.py` start the camera with `<python> <bridge script>` (when `launch_camera:=true`). Both parts come from environment variables:
+
+| Variable | Purpose | Default |
+|---|---|---|
+| `OAK_PYTHON` | Python interpreter with `depthai` installed | First that exists of `~/ros_oak_env/bin/python3`, `/usr/bin/python3` |
+| `OAK_BRIDGE_PY` | Path to `oak_ros_bridge.py` | `~/oak_bsvkln/src/oak_bringup/src/oak_ros_bridge.py` |
+
+```bash
+export OAK_PYTHON=~/venvs/depthai/bin/python3
+export OAK_BRIDGE_PY=~/my_ws/src/oak_bringup/src/oak_ros_bridge.py
+ros2 launch esp32_odom_bridge mapping.launch.py
+```
+
+`oak_ros_bridge.py` lives in a separate workspace (`oak_bringup`) that is not published yet. Until it is, point `OAK_BRIDGE_PY` at your own DepthAI-to-ROS 2 bridge, or launch with `launch_camera:=false` and run a camera driver yourself. `scripts/calibrate_imu.sh` also honours `OAK_PYTHON`.
 
 ## License
 MIT, see [LICENSE](LICENSE).

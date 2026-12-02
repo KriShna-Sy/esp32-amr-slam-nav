@@ -1,4 +1,4 @@
-#!/home/krishna/ros_oak_env/bin/python3
+#!/usr/bin/env python3
 """
 OAK Camera IMU Precision Calibration Tool
 -------------------------------------------
@@ -19,7 +19,7 @@ try:
     import depthai as dai
 except ImportError:
     print("Error: depthai not found in current Python path.")
-    print("Please run this script using ~/ros_oak_env/bin/python3")
+    print("Please run this script with a Python that has depthai installed (e.g. your OAK venv's python3)")
     sys.exit(1)
 
 

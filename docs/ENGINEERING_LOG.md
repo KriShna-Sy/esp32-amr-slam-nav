@@ -7,7 +7,7 @@
 **Platform**: Custom Heavy-Duty Differential Drive Base + Luxonis OAK-D Lite + ESP32  
 **Target Environment**: Indoor Laboratory / Workshop (10.4 m × 10.6 m)  
 **Software Stack**: ROS 2 Jazzy, RTAB-Map SLAM, robot_localization (EKF), DepthAI  
-**Workspace**: `/home/krishna/mapping_ws`  
+**Workspace**: `~/mapping_ws`  
 **Date**: October 2026  
 
 ---

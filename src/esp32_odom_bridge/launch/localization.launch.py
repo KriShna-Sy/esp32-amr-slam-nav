@@ -238,8 +238,13 @@ def generate_launch_description():
     camera_bridge = ExecuteProcess(
         condition=IfCondition(LaunchConfiguration('launch_camera')),
         cmd=[
-            '/home/krishna/ros_oak_env/bin/python3',
-            '/home/krishna/oak_bsvkln/src/oak_bringup/src/oak_ros_bridge.py',
+            # OAK_PYTHON overrides; else ~/ros_oak_env (laptop, DepthAI venv) or system python3 (Jetson)
+            os.environ.get('OAK_PYTHON') or next(
+                (p for p in (os.path.expanduser('~/ros_oak_env/bin/python3'), '/usr/bin/python3')
+                 if os.path.exists(p)),
+                'python3'),
+            # OAK_BRIDGE_PY overrides the bridge script location
+            os.environ.get('OAK_BRIDGE_PY', os.path.expanduser('~/oak_bsvkln/src/oak_bringup/src/oak_ros_bridge.py')),
         ],
         output='screen',
         respawn=True,

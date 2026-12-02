@@ -5,6 +5,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
+from nav2_common.launch import RewrittenYaml
 
 
 def generate_launch_description():
@@ -26,6 +27,15 @@ def generate_launch_description():
         description='Automatically startup the nav2 stack'
     )
 
+    # nav2 params YAML can't expand ~ or env vars, so point the custom BT at the installed copy here
+    bt_xml = os.path.join(pkg_share, 'config', 'navigate_landmarks_bt.xml')
+    rewritten_params = RewrittenYaml(
+        source_file=LaunchConfiguration('params_file'),
+        root_key='',
+        param_rewrites={'default_nav_to_pose_bt_xml': bt_xml},
+        convert_types=True,
+    )
+
     use_sim_time_arg = DeclareLaunchArgument(
         'use_sim_time',
         default_value='false',
@@ -39,7 +49,7 @@ def generate_launch_description():
             os.path.join(nav2_bringup_dir, 'launch', 'navigation_launch.py')
         ),
         launch_arguments={
-            'params_file': LaunchConfiguration('params_file'),
+            'params_file': rewritten_params,
             'autostart': LaunchConfiguration('autostart'),
             'use_sim_time': LaunchConfiguration('use_sim_time'),
             'use_composition': 'False',

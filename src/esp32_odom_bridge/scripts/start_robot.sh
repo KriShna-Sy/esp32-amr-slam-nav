@@ -27,7 +27,7 @@ fi
 # 3. Source ROS 2 environments
 echo "[3/4] Sourcing ROS 2 Jazzy and Workspace..."
 source /opt/ros/jazzy/setup.bash
-source /home/krishna/mapping_ws/install/setup.bash
+source "${MAPPING_WS:-$HOME/mapping_ws}/install/setup.bash"
 
 # Ensure cleanup on script exit
 cleanup() {
